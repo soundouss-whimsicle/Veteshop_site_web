@@ -21,7 +21,7 @@ body {
     overflow-x: hidden;
 }
 
-/* Photo à gauche, qui s'efface vers le fond de la page */
+
 body::before {
     content: "";
     position: fixed;
@@ -32,13 +32,13 @@ body::before {
     mask-image: linear-gradient(to right, #000 50%, transparent 100%);
 }
 
-/* Sélecteur de groupe: ces trois blocs passent au-dessus de la photo */
+
 .entete, main, .pied {
     position: relative;
     z-index: 1;
 }
 
-/* ---------- En-tête et menu ---------- */
+
 .entete {
     display: flex;
     justify-content: space-between;
@@ -67,7 +67,7 @@ body::before {
     border-bottom: 2px solid transparent;
 }
 
-/* Pseudo-classes sur les liens */
+
 a {
     color: var(--color-1);
 }
@@ -91,7 +91,7 @@ button:focus-visible {
     outline-offset: 2px;
 }
 
-/* ---------- Zone centrale ---------- */
+
 main {
     flex: 1;
     display: flex;
@@ -120,7 +120,7 @@ main {
     text-align: center;
 }
 
-/* ---------- Formulaires ---------- */
+
 .carte form {
     display: flex;
     flex-direction: column;
@@ -210,7 +210,7 @@ button[type="submit"]:hover {
     text-align: center;
 }
 
-/* ---------- Pied de page ---------- */
+
 .pied {
     display: flex;
     justify-content: space-between;
@@ -237,7 +237,7 @@ button[type="submit"]:hover {
     color: var(--color-2);
 }
 
-/* ---------- Mobile ---------- */
+
 @media (max-width: 800px) {
     body::before {
         inset: 0;
