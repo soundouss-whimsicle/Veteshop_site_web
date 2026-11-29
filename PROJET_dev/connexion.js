@@ -1,21 +1,48 @@
-const connexion = document.querySelector("#connexion");
-const username = document.querySelector("#username");
-const password = document.querySelector("#password");
-const erreur = document.querySelector("#erreur");
+const formulaire = document.getElementById("inscription");
+const message = document.getElementById("erreur-inscription");
 
-connexion.addEventListener("submit", (event) => {
-    event.preventDefault();
+function estVide(valeur) {
+    return valeur.trim() === "";
+}
 
-    const valeurNom = username.value.trim();
-    const valeurMotDePasse = password.value.trim();
+function estEmailValide(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
 
-    if (valeurNom === "" || valeurMotDePasse.length < 8) {
-        erreur.textContent = "Vérifiez votre nom d'utilisateur et votre mot de passe (8 caractères minimum).";
-        erreur.style.color = "red";
-        return;
+
+function verifierFormulaire() {
+    const prenom = document.getElementById("prenom").value;
+    const nom = document.getElementById("nom").value;
+    const email = document.getElementById("email").value;
+    const mdp = document.getElementById("nouveau-mdp").value;
+    const confirmation = document.getElementById("confirmation").value;
+    const conditions = document.getElementById("conditions").checked;
+
+    if (estVide(prenom) || estVide(nom) || estVide(email) || estVide(mdp)) {
+        return "Remplis tous les champs obligatoires.";
     }
+    if (!estEmailValide(email)) {
+        return "L'adresse e-mail n'est pas valide.";
+    }
+    if (mdp.length < 8) {
+        return "Le mot de passe doit contenir au moins 8 caractères.";
+    }
+    if (mdp !== confirmation) {
+        return "Les deux mots de passe ne sont pas identiques.";
+    }
+    if (!conditions) {
+        return "Tu dois accepter les conditions d'utilisation.";
+    }
+    return "";
+}
 
-    // Le formulaire n'est pas encore relié à un endpoint de connexion.
-    erreur.textContent = "La vérification de la connexion n'est pas encore disponible.";
-    erreur.style.color = "#943B5B";
+
+formulaire.addEventListener("submit", function (e) {
+    const erreur = verifierFormulaire();
+    if (erreur !== "") {
+        e.preventDefault();
+        message.textContent = erreur;
+    } else {
+        message.textContent = "";
+    }
 });
