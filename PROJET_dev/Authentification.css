@@ -3,7 +3,6 @@
     --color-2: #F4E3D9;
     --color-3: #F7E9DE;
     --color-4: #B6728B;
-    --texte: #3a1626; /* bordeaux très sombre, pour que le texte reste lisible */
 }
 
 * {
@@ -14,107 +13,246 @@
 
 body {
     min-height: 100vh;
-    display: grid;
-    place-items: center;
-    padding: 1rem;
+    display: flex;
+    flex-direction: column;
     font-family: "Segoe UI", Arial, sans-serif;
-    color: var(--texte);
-    /* Blocs diagonaux, comme un legging ou un top de sport */
-    background:
-        linear-gradient(120deg, var(--color-1) 0 30%, transparent 30.1%),
-        linear-gradient(120deg, var(--color-4) 0 45%, transparent 45.1%),
-        var(--color-2);
+    color: var(--color-1);
+    background: var(--color-2);
+    overflow-x: hidden;
 }
 
-
-#connexion {
-    position: relative;
-    width: min(100%, 24rem);
-    padding: 2.6rem 2rem 2rem 2.4rem;
-    background: var(--color-3);
-    border-radius: 16px;
-    box-shadow: 0 20px 45px rgba(58, 22, 38, 0.35);
-    overflow: hidden;
-}
-
-
-#connexion::before {
+/* Photo à gauche, qui s'efface vers le fond de la page */
+body::before {
     content: "";
-    position: absolute;
+    position: fixed;
     inset: 0 auto 0 0;
-    width: 0.8rem;
-    background: linear-gradient(var(--color-1) 0 50%, var(--color-4) 50% 100%);
+    width: 58vw;
+    background: url("fond.jpg") center 8% / cover no-repeat;
+    -webkit-mask-image: linear-gradient(to right, #000 50%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 50%, transparent 100%);
 }
 
-
-#connexion::after {
-    content: "Connexion";
-    order: -1;
+/* Sélecteur de groupe: ces trois blocs passent au-dessus de la photo */
+.entete, main, .pied {
+    position: relative;
+    z-index: 1;
 }
 
-#connexion br {
-    display: none;
+/* ---------- En-tête et menu ---------- */
+.entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 5vw;
 }
 
-#connexion label {
-    display: block;
-    margin-bottom: 0.3rem;
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
+.logo {
+    font-size: 1.9rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.menu {
+    display: flex;
+    gap: 1.8rem;
+    list-style: none;
+}
+
+.menu li a {
+    padding-bottom: 2px;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+}
+
+/* Pseudo-classes sur les liens */
+a {
     color: var(--color-1);
 }
 
-#connexion input {
+.menu li a:hover {
+    border-bottom-color: var(--color-1);
+}
+
+.menu li a:visited {
+    border-bottom-color: var(--color-4);
+}
+
+.options a:hover,
+.inscription a:hover {
+    color: var(--color-4);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--color-4);
+    outline-offset: 2px;
+}
+
+/* ---------- Zone centrale ---------- */
+main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 1rem 8vw 2rem 1rem;
+}
+
+.carte {
+    width: min(100%, 25rem);
+    padding: 2.2rem 2rem 1.8rem;
+    background: rgba(247, 233, 222, 0.6);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(148, 59, 91, 0.3);
+}
+
+.carte h1 {
+    margin-bottom: 1.6rem;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+/* ---------- Formulaires ---------- */
+.carte form {
+    display: flex;
+    flex-direction: column;
+}
+
+.champ {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.3rem;
+}
+
+.champ > label {
+    margin-bottom: 0.2rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.champ > input {
     width: 100%;
-    padding: 0.6rem 0.2rem;
-    margin-bottom: 1.5rem;
+    min-width: 0;
+    padding: 0.5rem 0.2rem;
     font: inherit;
-    color: var(--texte);
+    color: var(--color-1);
     background: transparent;
     border: 0;
     border-bottom: 2px solid var(--color-1);
     outline: none;
-    transition: border-color 0.2s;
 }
 
-#connexion input:focus {
+.champ > input:focus {
     border-bottom-color: var(--color-4);
 }
 
-#connexion button {
-    width: 100%;
+.options label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--color-1);
+}
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.2rem;
+    font-size: 0.85rem;
+}
+
+.options a,
+.inscription a {
+    font-weight: 700;
+}
+
+button[type="submit"] {
     padding: 0.9rem;
     font: inherit;
     font-weight: 800;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--color-3);
     background: var(--color-1);
     border: 0;
     border-radius: 8px;
     cursor: pointer;
-    transition: background 0.2s, transform 0.1s;
 }
 
-#connexion button:hover {
+button[type="submit"]:hover {
     background: var(--color-4);
-}
-
-#connexion button:active {
-    transform: scale(0.98);
-}
-
-#connexion button:focus-visible {
-    outline: 3px solid var(--color-4);
-    outline-offset: 2px;
 }
 
 #erreur {
     min-height: 1.2rem;
     margin-top: 0.8rem;
     font-size: 0.9rem;
-    font-weight: 600;
+    font-weight: 700;
     text-align: center;
-    color: #8a1c1c;
+}
+
+.inscription {
+    margin-top: 0.6rem;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* ---------- Pied de page ---------- */
+.pied {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem 2rem;
+    padding: 1rem 5vw;
+    font-size: 0.85rem;
+    color: var(--color-3);
+    background: var(--color-1);
+}
+
+.pied ul {
+    display: flex;
+    gap: 1.4rem;
+    list-style: none;
+}
+
+.pied a {
+    color: var(--color-3);
+}
+
+.pied a:hover {
+    color: var(--color-2);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 800px) {
+    body::before {
+        inset: 0;
+        width: 100%;
+        -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+    }
+
+    main {
+        justify-content: center;
+        padding: 1rem;
+    }
+
+    .menu {
+        gap: 1rem;
+        font-size: 0.9rem;
+    }
 }
