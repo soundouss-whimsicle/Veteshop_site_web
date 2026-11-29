@@ -1,24 +1,58 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-    <link rel="stylesheet" href="Authentification.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Authentification</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Connexion - Kassafit</title>
+    <link rel="stylesheet" href="authentification.css">
 </head>
 
 <body>
-    <form id="connexion">
-        <label for="username">Nom d'utilisateur :</label>
-        <input type="text" id="username" name="username" required>
-        <br>
-        <label for="password">Mot de passe :</label>
-        <input type="password" id="password" name="password" required>
-        <br>
-        <button type="submit">Se connecter</button>
-        <p id="erreur"></p>
-    </form>
+    <header class="entete">
+        <a href="index.html" class="logo">Kassafit</a>
+        <nav>
+            <ul class="menu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="produits.php">Catégories</a></li>
+                <li><a href="produits.php?categorie=Sets">Sets</a></li>
+                <li><a href="produits.php?categorie=Tops">Tops</a></li>
+                <li><a href="produits.php?categorie=Bottoms">Bottoms</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <article class="carte">
+                <h1>Connexion</h1>
+
+                <form id="connexion" method="post" action="connexion.php">
+                    <div class="champ">
+                        <label for="username">Nom d'utilisateur</label>
+                        <input type="text" id="username" name="username" required>
+                    </div>
+
+                    <div class="champ">
+                        <label for="password">Mot de passe</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+
+                    <div class="options">
+                        <label><input type="checkbox" name="souvenir"> Se souvenir de moi</label>
+                        <a href="#">Mot de passe oublié ?</a>
+                    </div>
+
+                    <button type="submit">Se connecter</button>
+                    <p id="erreur"></p>
+
+                    <p class="inscription">Pas encore de compte ? <a href="creation.html">Créer un compte</a></p>
+                </form>
+            </article>
+        </section>
+    </main>
+
+    <footer class="pied"></footer>
+
     <script src="connexion.js"></script>
 </body>
 </html>
