@@ -27,6 +27,7 @@
                 <h1>Créer un compte</h1>
 
                 <form id="inscription" method="post" action="inscription.php" novalidate>
+                    <!-- novalidate est un attribut HTML qui empêche le navigateur de valider automatiquement le formulaire avant de l'envoyer. Cela permet de gérer la validation du formulaire côté serveur ou via JavaScript, offrant ainsi un contrôle plus précis sur les messages d'erreur et la logique de validation. -->
                     <fieldset>
                         <legend>Civilité</legend>
                         <div class="radios">
@@ -34,8 +35,9 @@
                             <label><input type="radio" name="civilite" value="Homme"> Homme</label>
                         </div>
                     </fieldset>
-
-                    <div class="deux-colonnes">
+                     
+                    <!-- l attribut name est importante, c est elle qui est utilisée dans le script PHP pour récupérer les valeurs du formulaire -->
+                    name doit etre dans label pas dans input
                         <div class="champ">
                             <label for="prenom">Prénom</label>
                             <input type="text" id="prenom" name="prenom">
@@ -50,7 +52,7 @@
                         <label for="email">E-mail</label>
                         <input type="email" id="email" name="email">
                     </div>
-
+<!-- je pense hadi blach f lcreation de compte
                     <div class="champ">
                         <label for="categorie">Catégorie préférée</label>
                         <select id="categorie" name="categorie">
@@ -58,20 +60,20 @@
                             <option value="Tops">Tops</option>
                             <option value="Bottoms">Bottoms</option>
                         </select>
-                    </div>
+                    </div> -->
 
                     <div class="champ">
-                        <label for="nouveau-mdp">Mot de passe (8 caractères minimum)</label>
-                        <input type="password" id="nouveau-mdp" name="mot_de_passe">
+                        <label for="nouveau-mdp">Mot de passe</label>
+                        <input type="password" id="nouveau-mdp" name="password">
                     </div>
 
                     <div class="champ">
                         <label for="confirmation">Confirmer le mot de passe</label>
-                        <input type="password" id="confirmation" name="confirmation">
+                        <input type="password" id="confirmation" name="confirm">
                     </div>
 
                     <div class="options">
-                        <label><input type="checkbox" id="conditions" name="conditions"> J'accepte les conditions d'utilisation</label>
+                        <label><input type="checkbox" id="conditions"> J'accepte les conditions d'utilisation</label>
                     </div>
 
                     <button type="submit">Créer mon compte</button>
